@@ -507,7 +507,7 @@ class MainActivity : Activity() {
         val server = remoteServer
         remoteStatus.text = if (server != null && server.isRunning()) {
             val pin = getSharedPreferences("xem_settings", MODE_PRIVATE).getString("remote_pin", "")
-            val ip = RemoteInputServer.lanAddress()
+            val ip = RemoteInputServer.lanAddress(this)
             val url = "http://$ip:$REMOTE_PORT/?pin=$pin"
             qrImage.setImageBitmap(QrCode.encode(url))
             qrImage.visibility = if (qrImage.drawable != null) View.VISIBLE else View.GONE

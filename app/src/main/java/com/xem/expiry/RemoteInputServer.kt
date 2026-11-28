@@ -1,5 +1,8 @@
 package com.xem.expiry
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.os.Build
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.net.Inet4Address
@@ -195,19 +198,45 @@ button{width:100%;padding:14px;margin-top:18px;background:#6173FF;color:#111;bor
 </form></div></body></html>"""
 
     companion object {
-        /** First non-loopback IPv4 address, or 0.0.0.0 if none is available. */
-        fun lanAddress(): String {
-            try {
-                NetworkInterface.getNetworkInterfaces()?.toList()?.forEach { ni ->
-                    if (!ni.isUp || ni.isLoopback || ni.isVirtual) return@forEach
-                    ni.inetAddresses.toList().forEach { addr ->
-                        if (addr is Inet4Address && !addr.isLoopbackAddress && !addr.isLinkLocalAddress) {
-                            return addr.hostAddress ?: "0.0.0.0"
-                        }
-                    }
+        /** Address of the active Wi-Fi/Ethernet network, or 0.0.0.0 if none is available. */
+        fun lanAddress(context: Context): String {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                try {
+                    val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                    val props = cm?.activeNetwork?.let { cm.getLinkProperties(it) }
+                    val active = props?.linkAddresses?.map { it.address }
+                        ?.filterIsInstance<Inet4Address>()
+                        ?.firstOrNull { isUsable(it) }
+                    if (active != null) return active.hostAddress ?: "0.0.0.0"
+                } catch (_: Exception) {}
+            }
+            // Fallback: prefer Wi-Fi / Ethernet interfaces over VPNs and dummy adapters.
+            val interfaces = try {
+                NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
+            } catch (_: Exception) { emptyList() }
+            val sorted = interfaces.sortedByDescending { ni ->
+                when {
+                    ni.name.contains("wlan", true) || ni.name.contains("wifi", true) -> 2
+                    ni.name.contains("eth", true) -> 1
+                    else -> 0
                 }
-            } catch (_: Exception) {}
+            }
+            for (ni in sorted) {
+                if (!ni.isUp || ni.isLoopback || ni.isVirtual) continue
+                for (addr in ni.inetAddresses) {
+                    if (addr is Inet4Address && isUsable(addr)) return addr.hostAddress ?: "0.0.0.0"
+                }
+            }
             return "0.0.0.0"
+        }
+
+        private fun isUsable(addr: Inet4Address): Boolean {
+            if (addr.isLoopbackAddress || addr.isLinkLocalAddress || addr.isAnyLocalAddress) return false
+            val host = addr.hostAddress ?: return false
+            // RFC 5737 documentation ranges are sometimes assigned to dummy adapters.
+            return !host.startsWith("192.0.2.") &&
+                !host.startsWith("198.51.100.") &&
+                !host.startsWith("203.0.113.")
         }
     }
 }
