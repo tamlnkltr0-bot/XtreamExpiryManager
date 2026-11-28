@@ -394,11 +394,12 @@ class MainActivity : Activity() {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                 setPadding(18, 12, 18, 12); background = rounded(panel, 16f)
             }
-            val badgeSize = (48 * resources.displayMetrics.density).toInt()
+            val badgeWidth = (96 * resources.displayMetrics.density).toInt()
+            val badgeHeight = (54 * resources.displayMetrics.density).toInt()
             card.addView(ImageView(this).apply {
-                setImageResource(R.drawable.xem_icon_square)
+                setImageResource(R.drawable.xem_logo)
                 scaleType = ImageView.ScaleType.FIT_CENTER
-            }, LinearLayout.LayoutParams(badgeSize, badgeSize).apply { rightMargin = 14 })
+            }, LinearLayout.LayoutParams(badgeWidth, badgeHeight).apply { rightMargin = 14 })
             val details = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             details.addView(TextView(this).apply {
                 text = p.name; textSize = 21f; typeface = Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE)
