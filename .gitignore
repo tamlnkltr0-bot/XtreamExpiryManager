@@ -1,0 +1,28 @@
+# Gradle / Kotlin build output
+.gradle/
+.kotlin/
+build/
+app/build/
+gradle-app.setting
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+local.properties
+
+# Secrets and signing material — never commit these
+keystore.properties
+app/keystore/
+*.jks
+*.keystore
+
+# Built APKs / bundles
+*.apk
+*.aab
+
+# OS / misc
+.DS_Store
+Thumbs.db
+captures/

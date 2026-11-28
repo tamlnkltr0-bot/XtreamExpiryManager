@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xtream Expiry Manager</string>
+    <string name="header_title">XTREAM  /  EXPIRY MANAGER</string>
+    <string name="button_add_playlist">+  ADD PLAYLIST</string>
+    <string name="button_check_all">CHECK ALL</string>
+    <string name="button_settings">SETTINGS</string>
+    <string name="button_check">CHECK</string>
+    <string name="button_edit">EDIT</string>
+    <string name="button_delete">DELETE</string>
+    <string name="button_add">ADD</string>
+    <string name="button_save">SAVE</string>
+    <string name="button_cancel">CANCEL</string>
+    <string name="summary">%1$d PLAYLISTS     •     %2$d WITH TIME LEFT     •     %3$d EXPIRED</string>
+    <string name="footer">Credentials encrypted on this device  •  Direct provider checks  •  No cloud account</string>
+
+    <string name="hint_name">Playlist name (e.g. Provider 1)</string>
+    <string name="hint_server">Server URL (e.g. https://example.com:8080)</string>
+    <string name="hint_username">Xtream username</string>
+    <string name="hint_password">Xtream password</string>
+    <string name="dialog_add_title">Add Xtream playlist</string>
+    <string name="dialog_edit_title">Edit playlist</string>
+    <string name="error_complete_fields">Complete all four fields</string>
+    <string name="error_http_disabled_hint">Plain HTTP is disabled by default. Use https:// or enable it in Settings.</string>
+
+    <string name="empty_state">\nNo playlists added yet. Select ADD PLAYLIST to get started.</string>
+    <string name="date_format">dd MMM yyyy</string>
+    <string name="date_time_format">dd MMM HH:mm</string>
+    <string name="expiry_status">Expiry: %1$s</string>
+    <string name="expires_line">Expires: %1$s   •   %2$s</string>
+    <string name="expired_label">EXPIRED</string>
+    <string name="days_remaining">%1$d days remaining</string>
+    <string name="status_line">Status: %1$s   •   Connections: %2$s/%3$s</string>
+    <string name="checked_suffix">   •   Checked %1$s</string>
+
+    <string name="status_not_checked">Not checked</string>
+    <string name="status_active">Active</string>
+    <string name="status_active_no_expiry">Active · expiry not supplied</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="status_unknown">Unknown</string>
+    <string name="status_background_failed">Background check failed</string>
+    <string name="status_checking">Checking…</string>
+    <string name="error_check_failed">Check failed: %1$s</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="toast_add_first">Add a playlist first</string>
+
+    <string name="settings_title">XEM SETTINGS</string>
+    <string name="settings_daily">Run automatic checks once every 24 hours</string>
+    <string name="settings_notifications">Show expiry notifications (30, 14, 7, 1 and 0 days)</string>
+    <string name="settings_allow_http">Allow plain HTTP (insecure — credentials sent unencrypted)</string>
+    <string name="toast_settings_saved">Settings saved</string>
+
+    <string name="settings_remote">Enable remote input from a phone (same Wi-Fi/LAN)</string>
+    <string name="remote_status">Remote input: http://%1$s:%2$d  •  PIN: %3$s</string>
+    <string name="remote_off">Remote input is off (Settings)</string>
+    <string name="remote_added">Added %1$s from phone</string>
+    <string name="remote_start_failed">Could not start remote input (port in use?)</string>
+
+    <string name="error_data_read_title">Saved data could not be read</string>
+    <string name="error_data_read_message">Stored playlist data could not be decrypted or parsed. It has not been deleted yet, but adding a new playlist will replace it.</string>
+    <string name="error_save_failed">Could not save playlists: %1$s</string>
+    <string name="confirm_delete_title">Delete %1$s?</string>
+    <string name="confirm_delete_message">This removes the saved playlist details from this device.</string>
+
+    <string name="notification_channel">Playlist expiry alerts</string>
+    <string name="notify_expired">%1$s has expired</string>
+    <string name="notify_one_day">%1$s expires within 1 day</string>
+    <string name="notify_days">%1$s expires in %2$d days</string>
+    <string name="notify_expiry_date">Expiry date: %1$s</string>
+
+    <string name="error_url_scheme">Server URL must begin with http:// or https://</string>
+    <string name="error_http_blocked">Plain HTTP is disabled. Use https:// or enable it in Settings.</string>
+    <string name="error_http_code">Server returned HTTP %1$d</string>
+    <string name="error_empty_response">Provider returned an empty response</string>
+    <string name="error_invalid_json">Response is not valid Xtream JSON</string>
+    <string name="error_no_user_info">No user_info returned; provider may block the Xtream API or reject these details</string>
+</resources>
