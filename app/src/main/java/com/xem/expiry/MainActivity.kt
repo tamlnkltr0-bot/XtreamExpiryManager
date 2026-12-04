@@ -39,6 +39,7 @@ class MainActivity : Activity() {
     private val items = mutableListOf<Playlist>()
     private val worker = Executors.newSingleThreadExecutor()
     private lateinit var list: LinearLayout
+    private lateinit var scrollView: ScrollView
     private lateinit var summary: TextView
     private lateinit var remoteStatus: TextView
     private lateinit var qrImage: ImageView
@@ -113,26 +114,28 @@ class MainActivity : Activity() {
             textSize = 15f; setTextColor(Color.LTGRAY); setPadding(0, 14, 0, 16)
         }
         root.addView(summary)
-        remoteStatus = TextView(this).apply {
-            textSize = 13f; setTextColor(gold); setPadding(0, 0, 0, 12)
+        val remoteRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
         }
-        root.addView(remoteStatus)
+        remoteStatus = TextView(this).apply {
+            textSize = 13f; setTextColor(gold); setPadding(0, 0, 12, 0)
+        }
+        remoteRow.addView(remoteStatus, LinearLayout.LayoutParams(0, -2, 1f))
         qrImage = ImageView(this).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
-            background = rounded(Color.WHITE, 12f)
-            setPadding(8, 8, 8, 8)
+            background = rounded(Color.WHITE, 10f)
+            setPadding(6, 6, 6, 6)
             visibility = View.GONE
         }
-        val qrSize = (170 * resources.displayMetrics.density).toInt()
-        root.addView(qrImage, LinearLayout.LayoutParams(qrSize, qrSize).apply {
-            gravity = Gravity.CENTER_HORIZONTAL
-            bottomMargin = 8
-        })
+        val qrSize = (100 * resources.displayMetrics.density).toInt()
+        remoteRow.addView(qrImage, LinearLayout.LayoutParams(qrSize, qrSize))
+        root.addView(remoteRow)
         updateRemoteStatus()
-        val scroll = ScrollView(this).apply { isFocusable = false }
+        scrollView = ScrollView(this).apply { isFocusable = false }
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; isFocusable = false }
-        scroll.addView(list)
-        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+        scrollView.addView(list)
+        root.addView(scrollView, LinearLayout.LayoutParams(-1, 0, 1f))
         root.addView(TextView(this).apply {
             text = getString(R.string.footer)
             textSize = 12f; setTextColor(Color.GRAY); setPadding(0, 12, 0, 0)
@@ -197,7 +200,24 @@ class MainActivity : Activity() {
                 b.setTextColor(gold)
             }
         }
-        navTargets.getOrNull(navIndex)?.requestFocus()
+        val target = navTargets.getOrNull(navIndex)
+        target?.requestFocus()
+        if (target != null) target.post { ensureVisible(target) }
+    }
+
+    /** Keep the highlighted playlist button inside the scrollable list. */
+    private fun ensureVisible(view: View) {
+        if (!::scrollView.isInitialized || !view.isAttachedToWindow) return
+        val viewPos = IntArray(2)
+        val scrollPos = IntArray(2)
+        view.getLocationOnScreen(viewPos)
+        scrollView.getLocationOnScreen(scrollPos)
+        val top = viewPos[1] - scrollPos[1]
+        val bottom = top + view.height
+        when {
+            top < 8 -> scrollView.scrollBy(0, top - 16)
+            bottom > scrollView.height - 8 -> scrollView.scrollBy(0, bottom - scrollView.height + 16)
+        }
     }
 
     private fun rounded(color: Int, radiusDp: Float = 12f): GradientDrawable = GradientDrawable().apply {
